@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslam & Esraa Wedding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050a18;
+            --gold-primary: #d4af37;
+            --gold-secondary: #f9e29c;
+            --text-light: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+        }
+
+        /* خلفية النجوم المتحركة */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        /* الحاوية الرئيسية بتصميم ذهبي */
+        .container {
+            text-align: center;
+            padding: 50px 40px;
+            border: 2px solid var(--gold-primary);
+            background: rgba(5, 10, 24, 0.85);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            max-width: 90%;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: var(--gold-secondary);
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            letter-spacing: 6px;
+            margin-top: 0;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+        }
+
+        .divider {
+            width: 70%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 25px auto;
+        }
+
+        /* العداد */
+        #countdown {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .time-segment {
+            display: flex;
+            flex-direction: column;
+            min-width: 90px;
+        }
+
+        .number {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--gold-secondary);
+            line-height: 1;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 10px;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+            font-family: 'Cinzel', serif;
+        }
+
+        /* للتكيف مع الموبايل */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; letter-spacing: 3px; }
+            h2 { font-size: 2.5rem; }
+            .number { font-size: 2rem; }
+            #countdown { gap: 10px; }
+            .time-segment { min-width: 60px; }
+            .container { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+        <h2>Save the Date</h2>
+        <h1>Eslam & Esraa</h1>
+        <div class="divider"></div>
+        
+        <div id="countdown">
+            <div class="time-segment">
+                <span class="number" id="days">00</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="time-segment">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="time-segment">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Mins</span>
+            </div>
+            <div class="time-segment">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Secs</span>
+            </div>
+        </div>
+
+        <p class="footer-note">March 26, 2026 • 7:00 PM</p>
+    </div>
+
+    <script>
+        // التاريخ المستهدف: 26 مارس 2026 الساعة 7 مساءً
+        const weddingDate = new Date("March 26, 2026 19:00:00").getTime();
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            // الحسابات البرمجية للوقت
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // تحديث الأرقام في الصفحة
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            // ماذا يحدث عند انتهاء الوقت
+            if (distance < 0) {
+                clearInterval(interval);
+                document.querySelector(".container").innerHTML = "<h2>Happy Wedding Day!</h2><h1>Eslam & Esraa</h1>";
+            }
+        };
+
+        // تحديث كل ثانية
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown(); 
+    </script>
+</body>
+</html>
